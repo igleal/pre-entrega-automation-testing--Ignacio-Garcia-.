@@ -22,6 +22,9 @@ La automatización está enfocada en el sitio de práctica **SauceDemo** (`www.s
 ```bash
 proyecto/
 │
+├── assets/
+│   └── style.css
+│
 ├── test/
 │   ├── test_login.py
 │   └── test_inventario.py
@@ -48,15 +51,21 @@ cd <NOMBRE_DEL_PROYECTO>
 
 ### 2. Instalar dependencias
 
+```bash
 pip install -r requirements.txt
+```
 
 ## Cómo ejecutar las pruebas
 
 ### Ejecutar todas las pruebas
 
+```bash
 pytest -v
+```
 
 ### Ejecutar pruebas específicas
 
-pytest test/test_login.py -v
-pytest test/test_inventario.py -v
+```bash
+pytest tests/test_login.py -v
+pytest tests/test_inventario.py -v
+```

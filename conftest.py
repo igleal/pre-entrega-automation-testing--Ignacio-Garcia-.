@@ -1,6 +1,6 @@
 import pytest
 
-from utils.helpers import get_chrome_driver, login
+from utils.helpers import get_chrome_driver
 
 @pytest.fixture
 def driver():
@@ -8,7 +8,12 @@ def driver():
     yield driver
     driver.quit()
 
+def pytest_html_report_title(report):
+    report.title = "Pytest Selenium - UI/API"
+
 @pytest.fixture
-def iniciado_sesion(driver):
-    login(driver, "standard_user", "secret_sauce")
-    return driver
+def user_data():
+    return {
+        "name": "Marco",
+        "job": "Dev"
+    }
