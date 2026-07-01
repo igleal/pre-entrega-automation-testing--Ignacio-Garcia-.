@@ -1,19 +1,54 @@
-# Proyecto de Automatización con Selenium - SauceDemo
+# Proyecto de Automatización de Pruebas con Python
 
 ## Propósito del proyecto
 
-Este proyecto tiene como objetivo aplicar los conocimientos adquiridos, automatizando flujos básicos de navegación web utilizando **Selenium WebDriver** y **Python**.
+Este proyecto tiene como objetivo aplicar los conocimientos adquiridos en automatización de pruebas utilizando **Python**, **Pytest**, **Selenium WebDriver** y pruebas de **API**.
 
-La automatización está enfocada en el sitio de práctica **SauceDemo** (`www.saucedemo.com`), una aplicación diseñada para testing, donde se validan funcionalidades como el inicio de sesión, la visualización del inventario y la interacción con el carrito de compras.
+Se implementan pruebas automatizadas tanto de interfaz gráfica (**UI**) sobre el sitio de práctica **SauceDemo** (`www.saucedemo.com`) asi como pruebas de **API** utilizando el sitio **ReqRes** (`https://reqres.in`).
+
+Durante el desarrollo del proyecto se aplican buenas prácticas de automatización y testing, tales como:
+
+- Implementación del patrón **Page Object Model (POM)**.
+- Reutilización de código mediante funciones auxiliares.
+- Manejo de variables de entorno utilizando **.env**.
+- Uso de **logging** para el registro y seguimiento de las ejecuciones.
+- Organización y ejecución de pruebas mediante **Pytest**.
+- Automatización de operaciones **CRUD** sobre APIs.
 
 ---
 
 ## Tecnologías utilizadas
 
-- Python → Lenguaje principal del proyecto  
-- Pytest → Framework de testing  
-- Selenium WebDriver → Automatización de navegador  
-- Git / GitHub → Control de versiones  
+- Python
+- Pytest
+- Selenium WebDriver
+- Requests
+- Pytest HTML Report
+- Python Dotenv
+- Logging
+- Git / GitHub
+
+---
+
+## Funcionalidades implementadas
+
+### Pruebas UI
+
+Automatización del sitio de práctica SauceDemo:
+
+- Inicio de sesión
+- Validación de usuarios válidos e inválidos
+- Verificación de mensajes de error
+- Implementación de Page Object Model (POM)
+
+### Pruebas API
+
+Automatización de la API de ReqRes:
+
+- GET
+- POST
+- PUT
+- DELETE
 
 ---
 
@@ -22,20 +57,22 @@ La automatización está enfocada en el sitio de práctica **SauceDemo** (`www.s
 ```bash
 proyecto/
 │
-├── assets/
-│   └── style.css
-│
-├── test/
-│   ├── test_login.py
-│   └── test_inventario.py
-│
+├── api/
+├── data/
+├── logs/
+├── pages/
+├── reports/
+├── tests/
+│   ├── api/
+│   └── ui/
 ├── utils/
-│   └── helpers.py
 │
+├── .env.example
+├── .gitignore
 ├── conftest.py
+├── pytest.ini
 ├── README.md
-├── reporte.html
-├── requirements.txt
+└── requirements.txt
 ```
 
 ---
@@ -45,8 +82,7 @@ proyecto/
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd <NOMBRE_DEL_PROYECTO>
+git clone https://github.com/igleal/pre-entrega-automation-testing-Ignacio-Garcia.git
 ```
 
 ### 2. Instalar dependencias
@@ -55,17 +91,34 @@ cd <NOMBRE_DEL_PROYECTO>
 pip install -r requirements.txt
 ```
 
-## Cómo ejecutar las pruebas
+## Configuración test API
+
+Se realizan con 'https://reqres.in/api' para hacer test a la api, para obtener una KEY de prueba entrar al sitio y registrate
+
+En el archivo `.env.example` en la raíz del proyecto:
+
+```env
+API_KEY=
+```
+
+## Ejecutar pruebas
 
 ### Ejecutar todas las pruebas
 
 ```bash
-pytest -v
+pytest
 ```
 
 ### Ejecutar pruebas específicas
 
+### Pruebas UI
+
 ```bash
-pytest tests/test_login.py -v
-pytest tests/test_inventario.py -v
+pytest tests/ui
+```
+
+### Pruebas API
+
+```bash
+pytest tests/api
 ```
